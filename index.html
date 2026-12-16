@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2337ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="I Dare You">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>I Dare You 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2337ff,#0e1460);--bg2:light-dark(#1726d6,#080d45);--card:light-dark(#fff8ea,#1b2170);--cell:light-dark(#fff,#242b88);--ink:light-dark(#13163a,#f3f0ff);--mut:light-dark(#5b5f86,#b3b8ec);--line:light-dark(#eadfc8,#343c9c);--pink:#ff2e74;--sun:#ffd23f;--soft:light-dark(#ffe3ec,#3a2370);--softk:light-dark(#a3124a,#ffc2d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:14px;font-weight:800;background:var(--ink);color:var(--card)}.btn.p{background:var(--pink);color:#fff}.btn.g{background:transparent;border:2px solid var(--line);color:var(--ink)}
+input,select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--cell);color:var(--ink);width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding:18px 0 4px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.logo{font-size:clamp(36px,8vw,56px);text-shadow:4px 4px 0 var(--pink)}
+.logo small{display:block;font:500 15px Rubik,sans-serif;text-shadow:none;opacity:.9;margin-top:6px}
+.hud{background:var(--bg2);border-radius:20px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex:1 1 280px;max-width:440px}
+.lv{width:60px;height:60px;border-radius:50%;background:var(--sun);color:#13163a;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 -5px 0 rgba(0,0,0,.15)}
+.lv small{font-size:13px;font-weight:800;line-height:1}.lv b{font:400 22px/1 Bungee,sans-serif}
+.hudt{flex:1}.rank{font-weight:800;font-size:18px}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden;margin:6px 0 3px}.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:9px;transition:width .6s}
+.xpl{font-size:13px;opacity:.9}
+.note{font-size:14px;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 12px;margin-top:10px}.note:empty{display:none}
+</style>
+<header class="wrap">
+ <div class="top">
+  <h1 class="logo">I Dare You<small>2027 · Become the 10/10 man, one square at a time</small></h1>
+  <div class="hud"><div class="lv"><small>LVL</small><b id="lvn">1</b></div><div class="hudt"><div class="rank" id="rank">Rookie</div><div class="bar"><i id="xpb"></i></div><div class="xpl" id="xpl">0 XP</div></div></div>
+ </div>
+ <div class="note" id="note"></div>
+</header>
+
+<style>
+.tabs{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:99px;background:rgba(255,255,255,.14);font-weight:700;min-height:44px}
+.tab[aria-selected=true]{background:#fff;color:#13163a}
+.months{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 14px;scrollbar-width:none}
+.mo{flex:none;scroll-snap-align:start;width:66px;height:66px;border-radius:50%;background:#fff;color:#13163a;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.mo b{font:400 17px/1 Bungee,sans-serif}.mo small{font-size:13px;font-weight:700;color:#5b5f86}
+.mo[aria-current=true]{background:var(--pink);color:#fff;transform:scale(1.08)}.mo[aria-current=true] small{color:#fff}
+.mo.pass::after{content:"";position:absolute;inset:-5px;border:3px solid var(--sun);border-radius:50%}
+</style>
+<nav class="wrap">
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-v="card" aria-selected="true">Bingo card</button>
+  <button class="tab" role="tab" data-v="hustle" aria-selected="false">Hustle bank</button>
+  <button class="tab" role="tab" data-v="year" aria-selected="false">My year</button>
+ </div>
+ <div class="months" id="months"></div>
+</nav>
+
+<style>
+main{padding-bottom:40px}
+.view[hidden]{display:none}
+.board{position:relative;background:var(--card);color:var(--ink);border-radius:28px;padding:18px;box-shadow:0 10px 0 var(--bg2);margin-bottom:22px}
+.bh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bh h2{font-size:clamp(32px,6vw,48px)}
+.th{color:var(--pink);font-weight:800}
+.prog{text-align:right}.prog b{font:400 30px/1 Bungee,sans-serif}.need{font-size:14px;color:var(--mut)}
+.dates{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.dt{font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--soft);color:var(--softk)}.dt.me{background:var(--sun);color:#13163a}
+.letters,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.letters{margin-bottom:6px}.letters span{text-align:center;font:400 24px/1 Bungee,sans-serif;color:var(--pink)}
+.sq{position:relative;background:var(--cell);border:2px solid var(--line);border-radius:16px;padding:9px 9px 10px;min-height:118px;text-align:left;display:flex;flex-direction:column;gap:4px;overflow:hidden;color:var(--ink);transition:transform .15s}
+.sq:active{transform:scale(.96)}
+.sq .c{font-size:13px;font-weight:800;color:var(--k)}
+.sq .t{font-size:13px;line-height:1.25;font-weight:500;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
+.sq .x{margin-top:auto;font-size:13px;font-weight:700;color:var(--mut)}
+.pb{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:auto}.pb i{display:block;height:100%;background:var(--k)}
+.pb+.x{margin-top:0}
+.dab{position:absolute;left:50%;top:50%;width:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,80,140,.62),rgba(255,46,116,.55) 55%,rgba(220,10,90,.5));transform:translate(-50%,-50%) scale(0);pointer-events:none}
+.done .dab{transform:translate(-50%,-50%) scale(1)}
+.stamp .dab{animation:stamp .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{0%{transform:translate(-50%,-50%) scale(2);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.sq.ln{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.sq.hot{border-color:var(--pink);box-shadow:0 0 0 4px var(--pink);transform:scale(1.04)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.dare{font:400 22px/1 Bungee,sans-serif;background:var(--pink);color:#fff;padding:16px 24px;border-radius:18px;box-shadow:0 6px 0 #b0104d;flex:1 1 220px}
+.dare:active{transform:translateY(4px);box-shadow:0 2px 0 #b0104d}
+.lock{position:absolute;top:12px;right:14px;transform:rotate(9deg);font:400 18px/1 Bungee,sans-serif;color:var(--pink);border:4px solid var(--pink);border-radius:10px;padding:6px 10px;opacity:.9;pointer-events:none}
+.lock[hidden]{display:none}
+.rules{font-size:14px;color:var(--mut);margin:12px 0 0}
+@media(max-width:420px){.board{padding:12px}.grid,.letters{gap:6px}.sq{padding:7px;min-height:112px}}
+</style>
+<main class="wrap">
+<section class="view" id="v-card">
+ <div class="board">
+  <div class="lock" id="lock" hidden>Locked in</div>
+  <div class="bh">
+   <div><h2 id="mname">January</h2><div class="th" id="mth"></div></div>
+   <div class="prog"><b id="pk">0/16</b><div class="need" id="need"></div></div>
+  </div>
+  <div class="dates" id="dates"></div>
+  <div class="letters" aria-hidden="true"><span>D</span><span>A</span><span>R</span><span>E</span></div>
+  <div class="grid" id="grid"></div>
+  <div class="acts">
+   <button class="dare" id="dareBtn">I dare you</button>
+   <button class="btn g" id="addBtn">+ Add a dare</button>
+  </div>
+  <p class="rules">Tap a square to stamp it. Every line of 4 = +50 XP · 80% of the card = +200 XP · full card = +300 XP.</p>
+ </div>
+</section>
+
+<style>
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.big{font:400 clamp(34px,7vw,52px)/1 Bungee,sans-serif;margin:6px 0}
+.sub{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;margin:12px 0}.row input{flex:1}.row .amt{flex:0 0 110px}
+.bars{display:grid;gap:5px;margin-top:10px}
+.br{display:grid;grid-template-columns:38px 1fr 70px;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.br div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.br i{display:block;height:100%;background:#14a862;border-radius:7px}
+.br.on{color:var(--pink)}.br span:last-child{text-align:right}
+.list{list-style:none;padding:0;margin:10px 0 0}.list li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.list button{width:36px;height:36px;border-radius:10px;color:var(--mut);font-size:20px}
+.budget{height:16px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}.budget i{display:block;height:100%;background:var(--sun)}
+h3{font-size:22px}
+</style>
+<section class="view" id="v-hustle" hidden>
+ <div class="hgrid">
+  <div class="board">
+   <h3>Hustle bank</h3>
+   <div class="sub">Side business income, on top of the day job</div>
+   <div class="big" id="hMonth">£0</div>
+   <div class="sub" id="hYear"></div>
+   <form class="row" id="hForm"><input class="amt" id="hAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="£" aria-label="Amount earned"><input id="hNote" placeholder="What for? e.g. first sale" aria-label="Note"><button class="btn p">Add</button></form>
+   <ul class="list" id="hList"></ul>
+   <div class="bars" id="hBars"></div>
+  </div>
+  <div class="board">
+   <h3>Treat budget</h3>
+   <div class="sub">£400 a month to spend on yourself, on purpose</div>
+   <div class="big" id="bLeft">£400</div>
+   <div class="budget"><i id="bBar"></i></div>
+   <div class="sub" id="bSub"></div>
+   <form class="row" id="bForm"><input class="amt" id="bAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="£" aria-label="Amount spent"><input id="bNote" placeholder="e.g. perfume" aria-label="What you bought"><button class="btn">Add</button></form>
+   <ul class="list" id="bList"></ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ym{background:var(--cell);border:2px solid var(--line);border-radius:18px;padding:12px;text-align:left;color:var(--ink);position:relative}
+.ym b{font:400 18px/1 Bungee,sans-serif;display:block}.ym .sub{margin:4px 0 8px}
+.ym.pass{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.ym .pbw{height:8px;border-radius:6px;background:var(--line);overflow:hidden}.ym .pbw i{display:block;height:100%;background:var(--pink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0 4px}
+.kpi b{font:400 30px/1 Bungee,sans-serif;display:block}.kpi span{font-size:14px;color:var(--mut)}
+.ladder{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.ladder li{display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:var(--cell);border:2px solid var(--line);font-weight:700}
+.ladder li.got{border-color:var(--sun)}.ladder li.now{background:var(--pink);color:#fff;border-color:var(--pink)}
+</style>
+<section class="view" id="v-year" hidden>
+ <div class="board">
+  <h3>2027 so far</h3>
+  <div class="kpis" id="kpis"></div>
+ </div>
+ <div class="board">
+  <h3>Cards</h3>
+  <p class="sub">Gold ring = 80% hit. Tap a month to open its card.</p>
+  <div class="ygrid" id="ygrid"></div>
+ </div>
+ <div class="board">
+  <h3>Backup</h3>
+  <p class="sub">Your progress lives on this iPad only. Save a backup file every month or so (to Files or iCloud Drive), and restore it if you ever reinstall the app or move to a new device.</p>
+  <div class="row2" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn p" id="bkSave">Save backup</button><label class="btn g" style="display:inline-flex;align-items:center;cursor:pointer">Restore backup<input type="file" id="bkLoad" accept=".json,application/json" hidden></label></div>
+ </div>
+ <div class="board">
+  <h3>Rank ladder</h3>
+  <p class="sub">250 XP per level.</p>
+  <ul class="ladder" id="ladder"></ul>
+ </div>
+</section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(6,8,40,.62);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.ov[hidden]{display:none}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:26px}}
+.sheet .kick{font:400 15px/1 Bungee,sans-serif;color:var(--pink)}
+.sheet .dtxt{font-size:22px;font-weight:800;line-height:1.25;margin:8px 0 6px}
+.cnt{font:400 40px/1 Bungee,sans-serif;margin:10px 0}.cnt small{font-size:18px;color:var(--mut)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chips button{min-width:64px;min-height:44px;border-radius:12px;background:var(--soft);color:var(--softk);font-weight:800}
+.f{display:grid;gap:10px;margin-top:14px}.f label{font-size:14px;font-weight:700;color:var(--mut);display:grid;gap:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row2 .btn{flex:1}
+details{margin-top:16px;border-top:2px solid var(--line);padding-top:10px}summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#13163a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px);text-align:center;transition:opacity .3s}
+.toast[hidden]{display:none}
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.flt{position:fixed;z-index:45;font:400 22px Bungee,sans-serif;color:var(--sun);text-shadow:2px 2px 0 #13163a;pointer-events:none;animation:flt 1s ease-out forwards}
+@keyframes flt{to{transform:translateY(-60px);opacity:0}}
+</style>
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shK" id="sheet"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const CATS={B:["Body","#ff5a36"],L:["Love","#ff2e74"],M:["Money","#14a862"],K:["Mind","#7b5cff"],S:["Style","#0aa3c2"],X:["Life","#e39a00"]};
+const PUSH=["B","1,000 push-ups this month",80,1000];
+const HABIT=["K","Bad habit: 30 days clean",100,30];
+const MONTHS=[
+{n:"January",th:"Fresh start",dates:[[1,"New Year's Day"],[23,"Her birthday",1]],d:[PUSH,
+["B","Same wake-up time for 21 days",60,21],["K","Read Atomic Habits",60],["K","Bad habit: 7 days clean",60,7],
+["M","Write down where every pound went this month",40],["M","Open a savings pot for your May 7th trip",30],["M","Pick your online side business idea",40],["M","Rewrite your CV properly",40],
+["S","Clear out every piece of clothing you never wear",30],["S","Find a barber and stick with him",20],["L","BOSS: her birthday on the 23rd. Plan the whole day.",100],["L","Get her birthday gift sorted by the 16th",40],
+["X","Shortlist 3 birthday trip destinations",20],["S","Learn to iron a shirt perfectly",20],["X","Call your mum or grandparents just to talk",20],["B","Drink 2L of water a day for 14 days",30,14]]},
+{n:"February",th:"Love month",dates:[[9,"Pancake Day"],[14,"Valentine's Day"]],d:[PUSH,
+["L","Valentine's: a surprise dinner she doesn't see coming",80],["L","Flowers for no reason (not on the 14th)",30],["L","Pancakes from scratch for her on Pancake Day",20],
+["S","Buy your signature perfume",60],["M","Apply for 10 better-paying jobs",60,10],["M","Set up your side business page or shop",60],["K","Read The Psychology of Money",60],
+["K","Bad habit: 14 days clean",70,14],["X","Lock in the birthday trip destination",30],["M","Put money in the trip pot",20],["K","Apologise properly once. No 'but'.",30],
+["B","Cold shower, 7 mornings",40,7],["S","Learn to tie a tie, two knots",20],["K","Phone-free first hour of the day, 7 days",40,7],["X","Give a stranger a genuine compliment",20]]},
+{n:"March",th:"Spring reset",dates:[[7,"Mother's Day"],[17,"St Patrick's Day"],[26,"Good Friday"],[28,"Easter Sunday"],[29,"Easter Monday"]],d:[PUSH,
+["X","Mother's Day: treat your mum or a mother figure",40],["X","Book the birthday trip flights",80],["M","Make your first £1 from the side business",80],["M","Land at least one job interview",60],
+["S","Shoe collection #1: clean white leather trainers",50],["K","Read Kitchen Confidential",50],["K","Bad habit: 21 days clean",80,21],["L","Easter weekend: take her somewhere new",40],
+["L","Cook her a 3-course restaurant-level dinner at home",60],["B","Run 5K without stopping",60],["K","Deep-clean and organise your room",30],["M","Check your credit score",20],
+["S","Polish your shoes properly",20],["X","Host friends for a dinner you cook",50],["K","Learn basic first aid and CPR",40]]},
+{n:"April",th:"Build mode",dates:[[1,"April Fools' Day"]],d:[PUSH,
+["X","Book the trip hotel",60],["S","Plan every trip outfit in advance",30],["M","Make £100 from the side business",80,100],["M","Prep 5 strong interview stories",40],
+["K","Read Never Split the Difference",60],["K","Bad habit: 30 days clean",100,30],["L","Plan a picnic date",40],["L","Learn her love language and act on it all week",40],
+["X","Pull one harmless April Fools' prank",20],["B","50 push-ups in one set",60],["K","Meditate 10 minutes, 10 days",40,10],["S","Get one outfit tailored to fit you",50],
+["K","Sharpen your own knives on a whetstone",30],["X","Try a sport you've never played",30],["M","Emergency fund: first £200",50]]},
+{n:"May",th:"Birthday month",dates:[[3,"Early May bank holiday"],[7,"Your birthday",1],[31,"Spring bank holiday"]],d:[PUSH,
+["X","BOSS: go on your birthday trip",150],["S","Birthday fit: dressed head to toe on purpose",40],["X","Eat a local dish you can't pronounce",30],["X","Take one photo worth framing",20],
+["L","Bring her back something thoughtful",30],["M","Come home inside the trip budget",50],["X","Bank holiday: a day outdoors",30],["K","Write 10 goals for the next 12 months",30],
+["M","Side business: best month yet",60],["M","Second interview or a job offer",80],["K","Read Can't Hurt Me",60],["B","Fitness check: weight, waist, push-up max",20],
+["K","Learn 20 phrases in the trip country's language",30],["X","Thank 3 people who got you here",20],["B","10K steps a day, 20 days",50,20]]},
+{n:"June",th:"Level up",dates:[[20,"Father's Day"]],d:[PUSH,
+["X","Buy your PlayStation Portal. You earned it.",80],["X","Father's Day: honour your dad or a father figure",40],["M","BOSS: start the new job (or get the offer)",150],["S","Shoe collection #2: loafers",50],
+["L","Sunset date, phones away",40],["K","Read Meditations",60],["M","Side business: get 5 reviews",50,5],["B","Go swimming, or learn how",40],
+["K","Learn to change a tyre",30],["S","5 summer pieces that actually fit",40],["L","Surprise her with lunch at her work",40],["M","Save 10% of every pay this month",50],
+["K","Cook a cuisine you've never cooked",40],["X","Day trip to a UK place you've never been",50],["K","Keep your word: no flaking for 30 days",60,30]]},
+{n:"July",th:"Summer heat",dates:[],d:[PUSH,
+["L","Plan a full surprise day out for her",60],["X","Festival or outdoor gig",40],["M","Side business: a £250 month",80,250],["K","Read How to Win Friends and Influence People",60],
+["X","Host a BBQ for the people you love",40],["S","Get a signature watch",60],["B","Hike a proper hill",50],HABIT,
+["L","Learn to dance one song together",40],["M","Emergency fund: £500",60],["K","Learn one cocktail and make it perfectly",20],["X","Watch a sunrise",20],
+["K","10 minutes of real news a day, 14 days",30,14],["S","Fresh trim every 2–3 weeks",20],["X","Teach someone a skill you have",40]]},
+{n:"August",th:"Carnival season",dates:[[29,"Notting Hill Carnival"],[30,"Summer bank holiday"]],d:[PUSH,
+["X","Notting Hill Carnival with the crew",40],["X","Bank holiday weekend away in the UK",60],["L","Recreate your first date",50],["M","Side business: launch one new product or service",60],
+["K","Read $100M Offers",60],HABIT,["B","Try a new workout class",30],["S","Get properly measured for your sizes",20],
+["M","Ask for a pay rise or a step up",80],["K","Write your 'rules I live by' list",30],["L","Make her a playlist",20],["X","Visit a gallery or museum",30],
+["B","Hold a plank for 3 minutes",50],["K","Fix something yourself instead of paying",30],["X","Volunteer a few hours",50]]},
+{n:"September",th:"Back to the grind",dates:[],d:[PUSH,
+["S","Shoe collection #3: Chelsea boots",50],["S","Autumn capsule: 10 pieces, 30 outfits",60],["M","Side business: a £500 month",100,500],["K","Read Deep Work",60],
+HABIT,["M","Finish a course that raises your pay",60],["L","Cook her favourite meal better than any restaurant",40],["L","Plan a weekend away for two",60],
+["B","Run 10K",80],["K","Learn and use 5 new people's names",20,5],["X","Switch your wardrobe over for winter",20],["M","Cancel 2 subscriptions you don't use",20],
+["K","Journal 5 minutes, 14 days",40,14],["X","Reconnect with an old friend",30],["B","7+ hours of sleep, 14 nights",40,14]]},
+{n:"October",th:"Spooky season",dates:[[31,"Halloween"]],d:[PUSH,
+["S","Buy your winter coat. The good one.",80],["X","Halloween costume that fully commits",40],["L","Horror-movie night or pumpkin carving with her",30],["M","Side business: automate one task",50],
+["K","Read Man's Search for Meaning",60],HABIT,["S","Two quality knit jumpers",40],["L","Write her a real letter, on paper",40],
+["B","100 push-ups in under 5 minutes",60],["M","Emergency fund: £1,000",80],["K","Learn a card trick or party skill",20],["X","Go to a comedy night",30],
+["K","Handle one conflict head-on, calmly",40],["B","Stretch 10 minutes, 14 days",30,14],["X","Digital declutter: photos, apps, inbox",20]]},
+{n:"November",th:"Gratitude",dates:[[5,"Bonfire Night"],[25,"Thanksgiving"],[26,"Black Friday"]],d:[PUSH,
+["X","Bonfire Night fireworks with your people",30],["X","Host a Thanksgiving dinner. Chef mode.",80],["K","Tell 5 people why you're grateful for them",30,5],["S","Black Friday: buy only what's on your list",40],
+["S","A smart overcoat or proper rain jacket",50],["M","Side business: biggest month yet",80],["K","Read The Courage to Be Disliked",60],HABIT,
+["L","Surprise dinner date where you plan everything",50],["L","Plan her Christmas gift and her Jan 23rd birthday",30],["M","Set your 2028 money goal",30],["B","Beat your May push-up max",50],
+["K","Carve and serve a roast like a pro",30],["X","Go ice skating",30],["K","7 days of zero complaining",50,7]]},
+{n:"December",th:"Finish strong",dates:[[24,"Christmas Eve"],[25,"Christmas Day"],[26,"Boxing Day"],[31,"New Year's Eve"]],d:[["B","BOSS: 2,000 push-ups this month",150,2000],
+["S","Shoe collection #4: proper dress shoes",50],["L","A Christmas gift that proves you listen",60],["L","Christmas market or Winter Wonderland date",40],["X","Cook Christmas dinner, or the best part of it",60],
+["X","Boxing Day: something just for you",20],["M","Review your side business year",40],["M","Beat your yearly side income target",100],["K","Read a book of your own choice",50],
+HABIT,["S","New Year's Eve fit: best dressed in the room",40],["X","Family gifts, wrapped by you",30],["K","Write your 2027 highlights list",30],
+["X","Plan your 2028 birthday trip",30],["K","Give to a food bank or charity",40],["X","New Year's Eve: end it somewhere special",50]]}];
+const RANKS=[[1,"Rookie"],[3,"Starter"],[6,"Grinder"],[10,"Locked In"],[15,"Disciplined"],[20,"Refined"],[28,"Provider"],[36,"Leader"],[45,"10/10 Man"]];
+const XPS=[20,30,40,50,60,80,100,150],PER=250,BUDGET=400,LS="idareyou27";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gbp=n=>"£"+(+n||0).toLocaleString("en-GB",{maximumFractionDigits:2});
+const num=n=>(+n||0).toLocaleString("en-GB");
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+let store={},mode="loading",col=null,cur=1,view="card";
+const timers={},chains={},dirty=new Set();
+try{store=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){store={}}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+
+const now=new Date();
+cur=now.getFullYear()<2027?1:now.getFullYear()>2027?12:now.getMonth()+1;
+
+function defaults(m){return{dares:MONTHS[m-1].d.map((a,i)=>({id:"d"+m+"-"+i,c:a[0],t:a[1],xp:a[2],g:a[3]||0,n:0,done:false})),earn:[],spend:[]}}
+function M(m){const d=store[m];return d&&Array.isArray(d.dares)?{dares:d.dares,earn:d.earn||[],spend:d.spend||[]}:defaults(m)}
+const isDone=x=>x.g?x.n>=x.g:!!x.done;
+function lines(d){const f=i=>d[i]&&isDone(d[i]),L=[];for(let r=0;r<4;r++)L.push([0,1,2,3].map(c=>r*4+c));for(let c=0;c<4;c++)L.push([0,1,2,3].map(r=>r*4+c));L.push([0,5,10,15],[3,6,9,12]);return L.filter(l=>l.every(f))}
+function stats(m){const d=M(m).dares,n=d.length,k=d.filter(isDone).length,need=Math.ceil(n*.8),ln=lines(d),pass=n>0&&k>=need,full=n>0&&k===n;
+ let xp=d.reduce((s,x)=>s+(isDone(x)?+x.xp||0:0),0)+ln.length*50+(pass?200:0)+(full?300:0);return{n,k,need,ln,pass,full,xp}}
+function totalXP(){let t=0;for(let m=1;m<=12;m++)t+=stats(m).xp;return t}
+function rankOf(lv){let r=RANKS[0][1];for(const [l,n] of RANKS)if(lv>=l)r=n;return r}
+
+function edit(m,fn){
+ if(mode==="loading"){toast("Loading your save… one second");return false}
+ const d=clone(M(m));fn(d);store[m]=d;saveLocal();
+ if(mode==="cloud")queueSave(m);else dirty.add(m);
+ return true}
+function queueSave(m){clearTimeout(timers[m]);timers[m]=setTimeout(()=>{delete timers[m];const body=clone(store[m]);
+ chains[m]=(chains[m]||Promise.resolve()).then(()=>col.doc("m"+m).set(body)).catch(e=>toast(e&&e.code==="quota_exceeded"?"Your save is full":"Couldn't sync. It's kept on this device."))},600)}
+
+/* ---------- render ---------- */
+function renderHUD(){const xp=totalXP(),lv=Math.floor(xp/PER)+1;$("#lvn").textContent=lv;$("#rank").textContent=rankOf(lv);
+ $("#xpb").style.width=(xp%PER)/PER*100+"%";$("#xpl").textContent=num(xp)+" XP · "+(PER-xp%PER)+" to level "+(lv+1)}
+function renderMonths(){$("#months").innerHTML=MONTHS.map((mo,i)=>{const s=stats(i+1);return `<button class="mo${s.pass?" pass":""}" data-m="${i+1}" aria-current="${cur===i+1}" aria-label="${mo.n}, ${s.k} of ${s.n} done"><b>${mo.n.slice(0,3)}</b><small>${s.n?Math.round(s.k/s.n*100):0}%</small></button>`}).join("")}
+function wd(m,d){return new Date(2027,m-1,d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}
+function renderCard(){const mo=MONTHS[cur-1],st=stats(cur),d=M(cur).dares,inLine=new Set(st.ln.flat());
+ $("#mname").textContent=mo.n;$("#mth").textContent=mo.th;$("#pk").textContent=st.k+"/"+st.n;
+ $("#need").textContent=st.full?"Full card. Legend.":st.pass?"80% hit. Card locked in.":`Hit ${st.need} for 80% · ${st.need-st.k} to go`;
+ $("#lock").hidden=!st.pass;$("#lock").textContent=st.full?"Full house":"Locked in";
+ $("#dates").innerHTML=mo.dates.map(([dd,l,me])=>`<span class="dt${me?" me":""}">${wd(cur,dd)} · ${esc(l)}</span>`).join("");
+ $("#grid").innerHTML=d.map((x,i)=>{const c=CATS[x.c]||CATS.X,dn=isDone(x),pct=x.g?Math.min(100,x.n/x.g*100):0;
+  return `<button class="sq${dn?" done":""}${inLine.has(i)?" ln":""}" data-i="${i}" style="--k:${c[1]}" aria-label="${esc(x.t)}${dn?", done":""}"><span class="c">${c[0]}</span><span class="t">${esc(x.t)}</span>${x.g?`<span class="pb"><i style="width:${pct}%"></i></span><span class="x">${num(x.n)}/${num(x.g)}</span>`:`<span class="x">+${+x.xp||0} XP</span>`}<span class="dab"></span></button>`}).join("")}
+function renderHustle(){const mo=MONTHS[cur-1],cm=M(cur);let yr=0,best=0,tot=[];
+ for(let m=1;m<=12;m++){const t=M(m).earn.reduce((s,e)=>s+(+e.a||0),0);tot.push(t);yr+=t;best=Math.max(best,t)}
+ $("#hMonth").textContent=gbp(tot[cur-1]);$("#hYear").textContent=`${mo.n} · ${gbp(yr)} earned in 2027`;
+ $("#hList").innerHTML=cm.earn.map((e,i)=>`<li><span><b>${gbp(e.a)}</b> ${esc(e.t)}</span><button data-del="earn" data-i="${i}" aria-label="Delete">×</button></li>`).join("");
+ $("#hBars").innerHTML=tot.map((t,i)=>`<div class="br${i===cur-1?" on":""}"><span>${MONTHS[i].n.slice(0,3)}</span><div><i style="width:${best?t/best*100:0}%"></i></div><span>${gbp(t)}</span></div>`).join("");
+ const sp=cm.spend.reduce((s,e)=>s+(+e.a||0),0),left=BUDGET-sp;
+ $("#bLeft").textContent=(left<0?"−":"")+gbp(Math.abs(left))+(left<0?" over":" left");$("#bBar").style.width=Math.min(100,sp/BUDGET*100)+"%";
+ $("#bSub").textContent=`${mo.n} · ${gbp(sp)} of ${gbp(BUDGET)} spent`;
+ $("#bList").innerHTML=cm.spend.map((e,i)=>`<li><span><b>${gbp(e.a)}</b> ${esc(e.t)}</span><button data-del="spend" data-i="${i}" aria-label="Delete">×</button></li>`).join("")}
+function renderYear(){let done=0,all=0,pass=0,push=0,earn=0;const xp=totalXP(),lv=Math.floor(xp/PER)+1;
+ $("#ygrid").innerHTML=MONTHS.map((mo,i)=>{const s=stats(i+1),cm=M(i+1);done+=s.k;all+=s.n;if(s.pass)pass++;
+  cm.dares.forEach(x=>{if(/push-ups/i.test(x.t)&&x.g)push+=+x.n||0});earn+=cm.earn.reduce((a,e)=>a+(+e.a||0),0);
+  return `<button class="ym${s.pass?" pass":""}" data-m="${i+1}"><b>${mo.n}</b><div class="sub">${s.k}/${s.n} · ${num(s.xp)} XP</div><div class="pbw"><i style="width:${s.n?s.k/s.n*100:0}%"></i></div></button>`}).join("");
+ $("#kpis").innerHTML=[[num(done),"dares done of "+all],[pass+"/12","cards at 80%"],[num(push),"push-ups logged"],[gbp(earn),"side income"]].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+ $("#ladder").innerHTML=RANKS.map(([l,n],i)=>{const nx=RANKS[i+1];const now=lv>=l&&(!nx||lv<nx[0]);return `<li class="${now?"now":lv>=l?"got":""}"><span>${n}</span><span>Level ${l} · ${num((l-1)*PER)} XP</span></li>`}).join("")}
+function render(){renderHUD();renderMonths();if(view==="card")renderCard();if(view==="hustle")renderHustle();if(view==="year")renderYear()}
+
+/* ---------- feedback ---------- */
+let tt;function toast(s){const t=$("#toast");t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(n=70){if(calm)return;const cs=["#ff2e74","#ffd23f","#fff","#14a862","#0aa3c2","#ff5a36"];for(let i=0;i<n;i++){const e=document.createElement("i");e.className="cf";e.style.left=Math.random()*100+"vw";e.style.background=cs[i%cs.length];e.style.animationDuration=1.6+Math.random()*1.6+"s";e.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
+function floatXP(txt,el){if(calm||!el)return;const r=el.getBoundingClientRect(),f=document.createElement("div");f.className="flt";f.textContent=txt;f.style.left=r.left+r.width/2-30+"px";f.style.top=r.top+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+function celebrate(m,before,idx){const a=stats(m),lb=Math.floor(before.tx/PER)+1,la=Math.floor(totalXP()/PER)+1;
+ if(idx!=null&&isDone(M(m).dares[idx])&&!before.dn){const el=document.querySelector(`.sq[data-i="${idx}"]`);if(el){el.classList.add("stamp")}floatXP("+"+(+M(m).dares[idx].xp||0)+" XP",el)}
+ let msg="";if(a.ln.length>before.ln)msg="BINGO! Line complete +50 XP";if(a.pass&&!before.pass)msg="80% HIT. Card locked in +200 XP";if(a.full&&!before.full)msg="FULL HOUSE +300 XP. Absolute legend.";
+ if(la>lb)msg=(msg?msg+" · ":"")+"Level "+la+"! "+rankOf(la);if(msg){toast(msg);confetti(a.full||la>lb?120:70)}}
+const snap=(m,i)=>{const s=stats(m),d=M(m).dares[i];return{ln:s.ln.length,pass:s.pass,full:s.full,tx:totalXP(),dn:d?isDone(d):false}};
+
+/* ---------- sheet ---------- */
+const ov=$("#ov"),sh=$("#sheet");let openIdx=null,delArm=false;
+function closeSheet(){ov.hidden=true;openIdx=null}
+function opts(sel,list){return list.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(sel)?" selected":""}>${esc(l)}</option>`).join("")}
+function formHTML(x,isNew){return `<div class="f">
+ <label>Dare<input id="fT" value="${esc(x.t)}" maxlength="120" placeholder="e.g. Take her to a jazz bar"></label>
+ <div class="two"><label>Category<select id="fC">${opts(x.c,Object.entries(CATS).map(([k,v])=>[k,v[0]]))}</select></label>
+ <label>XP<select id="fX">${opts(x.xp,XPS.map(v=>[v,v+" XP"]))}</select></label></div>
+ <label>Target number (optional, e.g. 1000 push-ups)<input id="fG" type="number" inputmode="numeric" min="0" value="${x.g||""}" placeholder="Leave empty for a simple tick"></label>
+ ${isNew?"":`<label>Move to month<select id="fM">${opts(cur,MONTHS.map((mo,i)=>[i+1,mo.n]))}</select></label>`}
+ <div class="row2"><button class="btn p" id="fSave">${isNew?"Add to "+MONTHS[cur-1].n:"Save changes"}</button>${isNew?"":`<button class="btn g" id="fDel">Delete</button>`}</div></div>`}
+function openSheet(i,dared){const x=M(cur).dares[i];if(!x)return;openIdx=i;delArm=false;const c=CATS[x.c]||CATS.X,dn=isDone(x);
+ sh.innerHTML=`<div class="kick" id="shK" style="color:${c[1]}">${dared?"I dare you…":c[0]+" · +"+(+x.xp||0)+" XP"}</div><div class="dtxt">${esc(x.t)}</div>
+ ${x.g?`<div class="cnt">${num(x.n)} <small>/ ${num(x.g)}</small></div><div class="chips">${[1,5,10,25,50,100].map(v=>`<button data-add="${v}">+${v}</button>`).join("")}<button data-add="-10">−10</button></div>
+  <form class="row" id="cForm"><input id="cIn" type="number" inputmode="numeric" placeholder="Add a custom amount" aria-label="Custom amount"><button class="btn">Add</button></form>`
+ :`<div class="row2"><button class="btn ${dn?"g":"p"}" id="tog">${dn?"Undo, not done yet":"Done it. Stamp it."}</button></div>`}
+ <details${dared?"":""}><summary>Edit or move this dare</summary>${formHTML(x,false)}</details>
+ <div class="row2"><button class="btn g" id="close">Close</button></div>`;
+ ov.hidden=false;(sh.querySelector("#tog,[data-add],#close")||sh).focus()}
+function openNew(){openIdx=-1;sh.innerHTML=`<div class="kick" id="shK">New dare · ${MONTHS[cur-1].n}</div>${formHTML({t:"",c:"X",xp:40,g:0},true)}<div class="row2"><button class="btn g" id="close">Cancel</button></div>`;ov.hidden=false;$("#fT").focus()}
+function readForm(){const t=$("#fT").value.trim();if(!t){toast("Write the dare first");return null}
+ return{t,c:$("#fC").value,xp:+$("#fX").value,g:Math.max(0,Math.round(+$("#fG").value||0))}}
+function setCount(delta){const i=openIdx,b=snap(cur,i);if(!edit(cur,d=>{const x=d.dares[i];x.n=Math.max(0,(+x.n||0)+delta)}))return;render();celebrate(cur,b,i);openSheet(i)}
+sh.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const i=openIdx;
+ if(t.id==="close")return closeSheet();
+ if(t.dataset.add){e.preventDefault();return setCount(+t.dataset.add)}
+ if(t.id==="tog"){const b=snap(cur,i);if(!edit(cur,d=>{d.dares[i].done=!d.dares[i].done}))return;closeSheet();render();celebrate(cur,b,i);return}
+ if(t.id==="fSave"){e.preventDefault();const f=readForm();if(!f)return;
+  if(i===-1){if(edit(cur,d=>d.dares.push({id:"u"+Date.now().toString(36),...f,n:0,done:false}))){closeSheet();render();toast("Dare added")}return}
+  const to=+$("#fM").value;const x={...M(cur).dares[i],...f};
+  if(to===cur){if(edit(cur,d=>{d.dares[i]=x})){closeSheet();render();toast("Saved")}}
+  else if(edit(cur,d=>{d.dares.splice(i,1)})){edit(to,d=>d.dares.push(x));closeSheet();render();toast("Moved to "+MONTHS[to-1].n)}
+  return}
+ if(t.id==="fDel"){e.preventDefault();if(!delArm){delArm=true;t.textContent="Tap again to delete";return}if(edit(cur,d=>{d.dares.splice(i,1)})){closeSheet();render();toast("Dare deleted")}}});
+sh.addEventListener("submit",e=>{if(e.target.id!=="cForm")return;e.preventDefault();const v=Math.round(+$("#cIn").value||0);if(v)setCount(v)});
+ov.addEventListener("click",e=>{if(e.target===ov)closeSheet()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)closeSheet()});
+
+/* ---------- controls ---------- */
+$("#grid").addEventListener("click",e=>{const b=e.target.closest(".sq");if(b)openSheet(+b.dataset.i)});
+$("#addBtn").addEventListener("click",()=>{if(mode==="loading")return toast("Loading your save… one second");openNew()});
+let spinning=false;
+$("#dareBtn").addEventListener("click",()=>{if(spinning)return;const d=M(cur).dares,left=d.map((x,i)=>isDone(x)?-1:i).filter(i=>i>=0);
+ if(!left.length)return toast("Nothing left on this card. Legend behaviour.");
+ const pick=left[Math.floor(Math.random()*left.length)];if(calm||left.length===1)return openSheet(pick,true);
+ spinning=true;let k=0;const steps=14,cells=()=>document.querySelectorAll(".sq");
+ const tick=()=>{cells().forEach(c=>c.classList.remove("hot"));const i=k<steps?left[Math.floor(Math.random()*left.length)]:pick;const el=document.querySelector(`.sq[data-i="${i}"]`);if(el)el.classList.add("hot");
+  if(k++<steps)setTimeout(tick,60+k*12);else setTimeout(()=>{if(el)el.classList.remove("hot");spinning=false;openSheet(pick,true)},450)};tick()});
+document.addEventListener("click",e=>{const m=e.target.closest("[data-m]");if(!m)return;cur=+m.dataset.m;if(m.classList.contains("ym"))setView("card");render();
+ const ball=document.querySelector(`.mo[data-m="${cur}"]`);ball&&ball.scrollIntoView({inline:"center",block:"nearest",behavior:calm?"auto":"smooth"})});
+function setView(v){view=v;document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));["card","hustle","year"].forEach(k=>$("#v-"+k).hidden=k!==v);render()}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>setView(t.dataset.v)));
+function money(form,amt,note,key){$(form).addEventListener("submit",e=>{e.preventDefault();const a=Math.round((+$(amt).value||0)*100)/100;if(a<=0)return toast("Enter an amount");
+ if(edit(cur,d=>{d[key].push({a,t:$(note).value.trim().slice(0,80)||(key==="earn"?"Side income":"Treat"),ts:Date.now()})})){$(amt).value="";$(note).value="";render();toast(key==="earn"?"Banked "+gbp(a)+". Keep stacking.":"Logged "+gbp(a))}})}
+money("#hForm","#hAmt","#hNote","earn");money("#bForm","#bAmt","#bNote","spend");
+$("#v-hustle").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const k=b.dataset.del,i=+b.dataset.i;if(edit(cur,d=>{d[k].splice(i,1)}))render()});
+
+/* ---------- storage: on this device ---------- */
+const note=s=>$("#note").textContent=s;
+mode="local";
+function startNote(){const d=Math.ceil((new Date(2027,0,1)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);note(d>0?`January's card opens in ${d} day${d>1?"s":""}. Read it, tweak it, get ready.`:"")}
+render();startNote();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+$("#bkSave").addEventListener("click",async()=>{const name="i-dare-you-backup-"+new Date().toLocaleDateString("en-CA")+".json";
+ const blob=new Blob([JSON.stringify({app:"idareyou27",v:1,saved:Date.now(),store},null,1)],{type:"application/json"});
+ try{const f=new File([blob],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"I Dare You backup"});return toast("Backup ready")}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast("Backup saved")});
+$("#bkLoad").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=="idareyou27"||typeof j.store!=="object")throw 0;
+ store=j.store;saveLocal();render();toast("Backup restored")}catch(err){toast("That file isn't an I Dare You backup")}e.target.value=""});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body></html>
